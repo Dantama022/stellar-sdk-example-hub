@@ -39989,6 +39989,17 @@ export const examples: Record<string, Example> = {
     ],
   },
   '254-contract-event-checkpointing': { name: '254-contract-event-checkpointing', description: '254-contract-event-checkpointing (issues #405–#408)', run: loadExample('../examples/254-contract-event-checkpointing') },
+  '263-soroban-event-replay-checkpoint': {
+    name: '263-soroban-event-replay-checkpoint',
+    description:
+      'Replay Soroban contract events from a ledger checkpoint with deduplication, bounded retries and RPC retention reporting (at-least-once, idempotent handler)',
+    run: loadExample('../examples/263-soroban-event-replay-checkpoint'),
+    params: [
+      { type: 'input', name: 'contractId', message: 'Contract ID (C...):' },
+      { type: 'input', name: 'startLedger', message: 'Start ledger:' },
+      { type: 'input', name: 'topics', message: "Topic filter, comma-separated symbols or '*' (blank for all):", default: '' },
+    ],
+  },
   '255-asset-trustline-lifecycle': { name: '255-asset-trustline-lifecycle', description: '255-asset-trustline-lifecycle (issues #405–#408)', run: loadExample('../examples/255-asset-trustline-lifecycle') },
   '256-path-payment-preparation': { name: '256-path-payment-preparation', description: '256-path-payment-preparation (issues #405–#408)', run: loadExample('../examples/256-path-payment-preparation') },
   '257-transaction-history-checkpointing': { name: '257-transaction-history-checkpointing', description: '257-transaction-history-checkpointing (issues #405–#408)', run: loadExample('../examples/257-transaction-history-checkpointing') },
@@ -40012,6 +40023,16 @@ export const examples: Record<string, Example> = {
       { type: 'confirm', name: 'submit', message: 'Submit the signed transaction?', default: false },
     ],
   },
+  '262-sep7-uri-security-inspector': {
+    name: '262-sep7-uri-security-inspector',
+    description:
+      'Parse and validate a SEP-7 web+stellar: pay or tx request, inspect its XDR, network and callback, and report security findings without signing, submitting or fetching anything',
+    run: loadExample('../examples/262-sep7-uri-security-inspector'),
+    params: [
+      { type: 'input', name: 'uri', message: 'SEP-7 URI (blank for the demo request):', default: '' },
+      { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
+    ],
+  },
   '260-signer-recovery-readiness-audit': {
     name: '260-signer-recovery-readiness-audit',
     description:
@@ -40027,11 +40048,123 @@ export const examples: Record<string, Example> = {
       { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
     ],
   },
+  '264-contract-upgrade-preflight': {
+    name: '264-contract-upgrade-preflight',
+    description:
+      'Preflight a Soroban contract upgrade: inspect the deployed WASM, validate the replacement, find the contract-specific entry point and authorizer, and simulate without submitting',
+    run: loadExample('../examples/264-contract-upgrade-preflight'),
+    params: [
+      { type: 'input', name: 'contractId', message: 'Contract ID (C...):' },
+      { type: 'input', name: 'wasmPath', message: 'Replacement WASM path:' },
+      { type: 'input', name: 'sourceAccount', message: 'Account that would submit the upgrade (G...):' },
+      { type: 'input', name: 'upgradeFunction', message: 'Upgrade function name (blank to infer from the spec):', default: '' },
+    ],
+  },
   '261-sep11-txrep-transaction-representation': {
     name: '261-sep11-txrep-transaction-representation',
     description:
       'Encode and parse SEP-11 Txrep for a bounded unsigned Testnet payment profile without signing or submitting',
     run: loadExample('../examples/261-sep11-txrep-transaction-representation'),
+  },
+  '262-asset-trustline-exposure': {
+    name: '262-asset-trustline-exposure',
+    description:
+      'Audit an account’s issued-asset trustlines, authorization states, duplicate asset codes, and public issuer flags',
+    run: loadExample('../examples/262-asset-trustline-exposure'),
+    params: [
+      {
+        type: 'input',
+        name: 'accountId',
+        message: 'Account ID to audit:',
+        default: 'GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7',
+      },
+      { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
+    ],
+  },
+  '263-network-endpoint-compatibility': {
+    name: '263-network-endpoint-compatibility',
+    description:
+      'Validate Stellar network configuration and check Horizon and Soroban RPC reachability and passphrase compatibility',
+    run: loadExample('../examples/263-network-endpoint-compatibility'),
+    params: [
+      { type: 'input', name: 'networkName', message: 'Network label:', default: 'testnet' },
+      { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
+    ],
+  },
+  '264-transaction-operation-inspector': {
+    name: '264-transaction-operation-inspector',
+    description:
+      'Inspect a Stellar transaction envelope XDR and produce operation-level summaries and rule-based review warnings',
+    run: loadExample('../examples/264-transaction-operation-inspector'),
+    params: [
+      { type: 'input', name: 'xdr', message: 'Base64 transaction envelope XDR (leave blank for sample):' },
+      { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
+    ],
+  },
+  '265-sponsorship-reserve-audit': {
+    name: '265-sponsorship-reserve-audit',
+    description:
+      'Reconcile Stellar account sponsorship relationships and estimate reserve obligations with explicit assumptions',
+    run: loadExample('../examples/265-sponsorship-reserve-audit'),
+    params: [
+      {
+        type: 'input',
+        name: 'accountId',
+        message: 'Account ID to audit:',
+        default: 'GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7',
+      },
+      { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
+    ],
+  },
+  '266-sep10-challenge-validator': {
+    name: '266-sep10-challenge-validator',
+    description:
+      'Validate SEP-10 challenge transaction XDR, time bounds, manageData operations, and server signatures',
+    run: loadExample('../examples/266-sep10-challenge-validator'),
+    params: [{ type: 'confirm', name: 'json', message: 'Output JSON?', default: false }],
+  },
+  '267-sep38-quote-auditor': {
+    name: '267-sep38-quote-auditor',
+    description:
+      'Audit SEP-38 exchange quotes for expiration, decimal-safe effective rates, fees, and multi-quote comparison',
+    run: loadExample('../examples/267-sep38-quote-auditor'),
+    params: [{ type: 'confirm', name: 'json', message: 'Output JSON?', default: false }],
+  },
+  '268-sep24-transaction-reconciliation': {
+    name: '268-sep24-transaction-reconciliation',
+    description:
+      'Reconcile SEP-24 interactive deposit and withdrawal records against on-chain Stellar transactions',
+    run: loadExample('../examples/268-sep24-transaction-reconciliation'),
+    params: [{ type: 'confirm', name: 'json', message: 'Output JSON?', default: false }],
+  },
+  '269-sep12-kyc-auditor': {
+    name: '269-sep12-kyc-auditor',
+    description:
+      'Audit SEP-12 customer KYC statuses, required/conditional fields, and inconsistencies with PII redaction',
+    run: loadExample('../examples/269-sep12-kyc-auditor'),
+    params: [{ type: 'confirm', name: 'json', message: 'Output JSON?', default: false }],
+  },
+  '281-soroban-deployment-verification': {
+    name: '281-soroban-deployment-verification',
+    description:
+      'Audit an existing Soroban deployment against a manifest: verify availability, network passphrase, executable type, Wasm hash and contract interface, then report mismatches and inconclusive checks without modifying on-chain state',
+    run: loadExample('../examples/281-soroban-deployment-verification/index'),
+    params: [
+      {
+        type: 'input',
+        name: 'environment',
+        message: 'Manifest environment (blank uses testnet):',
+        default: 'testnet',
+      },
+      {
+        type: 'input',
+        name: 'manifestFile',
+        message: 'Path to a deployment manifest JSON file (blank uses the bundled sample):',
+      },
+      { type: 'input', name: 'rpcUrl', message: 'Override Soroban RPC URL (optional):' },
+      { type: 'input', name: 'contractId', message: 'Override contract ID (optional):' },
+      { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
+    ],
   },
   '262-issuer-identity-audit': {
     name: '262-issuer-identity-audit',
