@@ -4448,6 +4448,26 @@ npm run run-example -- 269-sep12-kyc-auditor
 npm test -- --runInBand tests/sep12-kyc-auditor.test.ts
 ```
 
+## Transaction Envelope Lifecycle Coordinator (`270-transaction-envelope-lifecycle-coordinator`)
+
+Demonstrates an offline-first transaction envelope handoff with an explicit signer-weight policy, transaction-hash integrity checks, unique authorized signer collection, and guarded submission states. The demo uses a local submission adapter; connect that adapter to Horizon to broadcast.
+
+```bash
+npm run run-example 270-transaction-envelope-lifecycle-coordinator
+npm test -- --runInBand tests/transaction-envelope-lifecycle-coordinator.test.ts
+```
+
+## Horizon and Soroban RPC Cross-Service Data Consistency Auditor (`320-horizon-soroban-data-consistency-auditor`)
+
+Compares network passphrases and latest ledger sequences reported by Horizon and Soroban RPC. When both report the same sequence, it also compares ledger hashes; sequence lag is reported separately using a configurable tolerance. All requests are read-only.
+
+```bash
+npm run run-example 320-horizon-soroban-data-consistency-auditor
+npm test -- --runInBand tests/horizon-soroban-data-consistency-auditor.test.ts
+```
+
+Set `HORIZON_URL`, `SOROBAN_RPC_URL`, `STELLAR_NETWORK_PASSPHRASE`, `MAX_LEDGER_LAG`, and `REQUEST_TIMEOUT_MS` to override the Testnet defaults. Use `JSON_OUTPUT=true` for a structured report.
+
 ## Soroban Deployment Verification & Configuration Audit (`281-soroban-deployment-verification`)
 
 Audits an existing Soroban deployment against a local manifest and reports whether the on-chain configuration still matches it. The example is read-only: it calls only `getNetwork`, `getLatestLedger` and `getLedgerEntries`.
