@@ -1,5 +1,9 @@
 # Sponsorship Relationship and Reserve Dependency Inspector
 
+Related workflow: [Account merge readiness audit](account-merge-readiness-audit/README.md)
+inspects assets, dependencies and destinations before an explicitly confirmed Testnet merge.
+For transaction planning see [Sponsorship planner](../sponsorship/sponsorship-transaction-planner/README.md).
+
 A read-only example that inspects account and entry-level sponsorship metadata, distinguishes
 sponsoring accounts from sponsored ones, and estimates the reserve obligations associated with
 sponsored ledger entries.
