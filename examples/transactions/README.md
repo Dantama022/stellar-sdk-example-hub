@@ -1,5 +1,8 @@
 # Stellar precondition safety audit
 
+Related workflow: [Fee-bump recovery](fee-bump-recovery/README.md) demonstrates
+status inspection, capped replacement fees, external signing and durable attempt tracking.
+
 `precondition-safety-audit.ts` decodes a transaction envelope, inspects its
 time bounds, ledger bounds, and sequence-related preconditions, and evaluates
 them against supplied snapshots. It never signs or submits a transaction.
