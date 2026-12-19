@@ -40144,6 +40144,18 @@ export const examples: Record<string, Example> = {
     run: loadExample('../examples/269-sep12-kyc-auditor'),
     params: [{ type: 'confirm', name: 'json', message: 'Output JSON?', default: false }],
   },
+  '270-transaction-envelope-lifecycle-coordinator': {
+    name: '270-transaction-envelope-lifecycle-coordinator',
+    description:
+      'Coordinate offline transaction envelope signing, signer-weight thresholds, safe handoffs, and guarded submission',
+    run: loadExample('../examples/270-transaction-envelope-lifecycle-coordinator'),
+  },
+  '320-horizon-soroban-data-consistency-auditor': {
+    name: '320-horizon-soroban-data-consistency-auditor',
+    description:
+      'Compare Horizon and Soroban RPC network identity, latest ledger sequence, and same-ledger hashes',
+    run: loadExample('../examples/320-horizon-soroban-data-consistency-auditor'),
+  },
   '281-soroban-deployment-verification': {
     name: '281-soroban-deployment-verification',
     description:
