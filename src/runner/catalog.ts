@@ -40245,4 +40245,13 @@ export const examples: Record<string, Example> = {
       { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
     ],
   },
+  '325-pre-signing-policy-risk-engine': {
+    name: '325-pre-signing-policy-risk-engine',
+    description:
+      'Evaluate Stellar transactions against configurable pre-signing security policies and classify risk as LOW, REVIEW_REQUIRED, or BLOCKED',
+    run: loadExample('../examples/325-pre-signing-policy-risk-engine'),
+    params: [
+      { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
+    ],
+  },
 };

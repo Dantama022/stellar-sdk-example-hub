@@ -4500,3 +4500,13 @@ MANIFEST_FILE=./manifests/testnet.json JSON_OUTPUT=true \
 ```bash
 npm test -- --runInBand tests/soroban-deployment-verification.test.ts
 ```
+
+## Pre-Signing Policy & Risk Assessment Engine (`325-pre-signing-policy-risk-engine`)
+
+Read-only pre-signing security policy engine that inspects Stellar transaction envelopes against configurable fee limits, operation allowlists, destination restrictions, source-account rules, and sensitive operation detectors, classifying outcomes as `LOW`, `REVIEW_REQUIRED`, or `BLOCKED` without signing or submitting.
+
+Run tests:
+
+```bash
+npx jest --runInBand --no-coverage tests/pre-signing-policy-risk-engine.test.ts
+```
