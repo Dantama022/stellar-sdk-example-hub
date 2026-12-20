@@ -40245,4 +40245,11 @@ export const examples: Record<string, Example> = {
       { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
     ],
   },
+  '331-security-posture-compliance-auditor': {
+    name: '331-security-posture-compliance-auditor',
+    description:
+      'Evaluate configurable Stellar account security posture policies, deterministic scoring, and compliance evidence reports (ISSUE-459)',
+    run: loadExample('../examples/331-security-posture-compliance-auditor'),
+    params: [{ type: 'confirm', name: 'json', message: 'Output JSON?', default: false }],
+  },
 };

@@ -4500,3 +4500,10 @@ MANIFEST_FILE=./manifests/testnet.json JSON_OUTPUT=true \
 ```bash
 npm test -- --runInBand tests/soroban-deployment-verification.test.ts
 ```
+
+### 331 — Account Security Posture Scoring & Compliance Auditor (`ISSUE-459`)
+
+- **Example:** `src/examples/331-security-posture-compliance-auditor.ts`
+- **Tests:** `tests/security-posture-compliance-auditor.test.ts`
+- **Capabilities:** Configurable 9-check security policy profiles (`SecurityPolicyProfile`), deterministic weighted scoring (`0..100`) where critical failures can never be masked by a high aggregate score, customizable risk tiers (`STRONG`, `ACCEPTABLE`, `NEEDS_REVIEW`, `WEAK`, `CRITICAL`, `INDETERMINATE`), and JSON/human-readable compliance evidence export.
+- **Limitations:** Read-only assessment of on-chain observable Stellar account state; numerical scores are internal posture indicators rather than regulatory guarantees and do not audit off-chain HSM/custody processes.
