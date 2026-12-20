@@ -40245,4 +40245,13 @@ export const examples: Record<string, Example> = {
       { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
     ],
   },
+  '327-network-passphrase-domain-separation-auditor': {
+    name: '327-network-passphrase-domain-separation-auditor',
+    description:
+      'Audit Stellar network passphrase configuration, endpoint alignment, and cryptographic signature domain separation before signing',
+    run: loadExample('../examples/327-network-passphrase-domain-separation-auditor'),
+    params: [
+      { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
+    ],
+  },
 };

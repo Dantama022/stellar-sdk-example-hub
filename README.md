@@ -4500,3 +4500,13 @@ MANIFEST_FILE=./manifests/testnet.json JSON_OUTPUT=true \
 ```bash
 npm test -- --runInBand tests/soroban-deployment-verification.test.ts
 ```
+
+## Network Passphrase & Signature Domain Separation Auditor (`327-network-passphrase-domain-separation-auditor`)
+
+Audits explicit Stellar network configuration (`testnet`, `public`, `futurenet`, `standalone`, `custom`), service endpoint consistency, and cryptographic signature domain separation (`SHA-256(networkPassphrase)` signature base) before signing, detecting cross-network signing mismatches without exposing secret keys or submitting transactions.
+
+Run tests:
+
+```bash
+npx jest --runInBand --no-coverage tests/network-passphrase-domain-separation-auditor.test.ts
+```
