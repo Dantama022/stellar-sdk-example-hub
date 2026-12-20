@@ -4500,3 +4500,13 @@ MANIFEST_FILE=./manifests/testnet.json JSON_OUTPUT=true \
 ```bash
 npm test -- --runInBand tests/soroban-deployment-verification.test.ts
 ```
+
+## Transaction Submission Retry & Idempotency Manager (`323-submission-retry-idempotency-manager`)
+
+Tracks signed Stellar transaction envelopes by `(networkId, transactionHash)` with explicit state transitions (`CREATED`, `SUBMITTING`, `PENDING_RECONCILIATION`, `CONFIRMED`, `FAILED`, `EXPIRED`, `UNKNOWN`), separate Horizon and Soroban RPC error classifiers, exponential backoff for transient errors, hash-based reconciliation for ambiguous/timed-out submissions, and persistent CAS storage across restarts.
+
+Run tests:
+
+```bash
+npx jest --runInBand --no-coverage tests/submission-retry-idempotency-manager.test.ts
+```

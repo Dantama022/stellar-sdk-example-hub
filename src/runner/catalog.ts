@@ -40245,4 +40245,13 @@ export const examples: Record<string, Example> = {
       { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
     ],
   },
+  '323-submission-retry-idempotency-manager': {
+    name: '323-submission-retry-idempotency-manager',
+    description:
+      'Manage Stellar transaction submission retries, error classification, hash-based reconciliation, and local idempotency across restarts',
+    run: loadExample('../examples/323-submission-retry-idempotency-manager'),
+    params: [
+      { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
+    ],
+  },
 };
