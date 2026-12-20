@@ -40245,4 +40245,11 @@ export const examples: Record<string, Example> = {
       { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
     ],
   },
+  '332-account-recovery-readiness-planner': {
+    name: '332-account-recovery-readiness-planner',
+    description:
+      'Evaluate Stellar multisignature recovery readiness, simulate signer loss/compromise, and generate read-only disaster recovery plans (ISSUE-460)',
+    run: loadExample('../examples/332-account-recovery-readiness-planner'),
+    params: [{ type: 'confirm', name: 'json', message: 'Output JSON?', default: false }],
+  },
 };

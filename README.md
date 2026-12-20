@@ -4500,3 +4500,10 @@ MANIFEST_FILE=./manifests/testnet.json JSON_OUTPUT=true \
 ```bash
 npm test -- --runInBand tests/soroban-deployment-verification.test.ts
 ```
+
+### 332 — Account Recovery Readiness & Disaster Recovery Planner (`ISSUE-460`)
+
+- **Example:** `src/examples/332-account-recovery-readiness-planner.ts`
+- **Tests:** `tests/account-recovery-readiness-planner.test.ts`
+- **Capabilities:** Validated `RecoveryPolicy` model (primary/backup roles, high-threshold recovery weights, secret-seed rejection), on-chain alignment inspection, multi-scenario simulation (single/multi-signer loss, key compromise vs key loss, master-key loss, backup-only recovery, signer replacement), 5-tier readiness classification (`RECOVERY_READY` through `INDETERMINATE`), and a 6-step read-only recovery action planner.
+- **Limitations:** Snapshot-based planning tool only; never generates secret keys, constructs/signs transactions, or modifies live Stellar accounts.
