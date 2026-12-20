@@ -40245,4 +40245,11 @@ export const examples: Record<string, Example> = {
       { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
     ],
   },
+  '329-authorization-change-impact-simulator': {
+    name: '329-authorization-change-impact-simulator',
+    description:
+      'Simulate proposed Stellar account signer and threshold changes to detect lockout and security risks (ISSUE-457)',
+    run: loadExample('../examples/329-authorization-change-impact-simulator'),
+    params: [{ type: 'confirm', name: 'json', message: 'Output JSON?', default: false }],
+  },
 };

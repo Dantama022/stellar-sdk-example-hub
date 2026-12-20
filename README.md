@@ -4500,3 +4500,10 @@ MANIFEST_FILE=./manifests/testnet.json JSON_OUTPUT=true \
 ```bash
 npm test -- --runInBand tests/soroban-deployment-verification.test.ts
 ```
+
+### 329 — Account Authorization Change Impact Simulator (`ISSUE-457`)
+
+- **Example:** `src/examples/329-authorization-change-impact-simulator.ts`
+- **Tests:** `tests/authorization-change-impact-simulator.test.ts`
+- **Capabilities:** Read-only Horizon snapshot extraction separating master-key weight from additional signers, atomic simulation of signer additions/updates/removals + threshold/master-key changes, before/after diffing, minimal quorum & single-signer-loss analysis, and configurable security risk detection (lockout, unilateral concentration, weakened thresholds, master-key loss).
+- **Limitations:** Point-in-time mathematical weight simulation only; never signs or submits transactions and does not guarantee on-chain state has not changed before execution.
