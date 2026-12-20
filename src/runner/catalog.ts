@@ -40245,4 +40245,14 @@ export const examples: Record<string, Example> = {
       { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
     ],
   },
+  '328-operation-result-decoder-reconciler': {
+    name: '328-operation-result-decoder-reconciler',
+    description:
+      'Decode Stellar TransactionResult and OperationResult XDR and reconcile against Horizon ledger outcomes (ISSUE-456)',
+    run: loadExample('../examples/328-operation-result-decoder-reconciler'),
+    params: [
+      { type: 'confirm', name: 'includeRawXdr', message: 'Include raw XDR in diagnostics?', default: false },
+      { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
+    ],
+  },
 };

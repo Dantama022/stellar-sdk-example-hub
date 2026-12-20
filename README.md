@@ -4500,3 +4500,10 @@ MANIFEST_FILE=./manifests/testnet.json JSON_OUTPUT=true \
 ```bash
 npm test -- --runInBand tests/soroban-deployment-verification.test.ts
 ```
+
+### 328 — Transaction Operation Result Decoder & Ledger Outcome Reconciliation (`ISSUE-456`)
+
+- **Example:** `src/examples/328-operation-result-decoder-reconciler.ts`
+- **Tests:** `tests/operation-result-decoder-reconciler.test.ts`
+- **Capabilities:** Read-only Horizon transaction/operation retrieval, separated XDR `TransactionResult` / `OperationResult` / fee-bump inner result decoding, transaction-vs-operation outcome classification, ledger reconciliation (hash, ledger sequence, fee, operation index/type consistency, duplicate detection), and actionable human-readable diagnostics.
+- **Limitations:** Read-only diagnostic tool; never submits transactions or handles secret keys. Missing or malformed `result_xdr` is always marked `INCOMPLETE_RESULT` / `UNSUPPORTED_RESULT` rather than inferred as successful.
