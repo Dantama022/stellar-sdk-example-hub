@@ -40245,4 +40245,13 @@ export const examples: Record<string, Example> = {
       { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
     ],
   },
+  '326-envelope-roundtrip-integrity-auditor': {
+    name: '326-envelope-roundtrip-integrity-auditor',
+    description:
+      'Serialize, validate, deserialize, inspect, and round-trip integrity audit Stellar standard and fee-bump transaction envelopes',
+    run: loadExample('../examples/326-envelope-roundtrip-integrity-auditor'),
+    params: [
+      { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
+    ],
+  },
 };

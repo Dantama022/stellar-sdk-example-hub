@@ -4500,3 +4500,13 @@ MANIFEST_FILE=./manifests/testnet.json JSON_OUTPUT=true \
 ```bash
 npm test -- --runInBand tests/soroban-deployment-verification.test.ts
 ```
+
+## Envelope Serialization & Round-Trip Integrity Auditor (`326-envelope-roundtrip-integrity-auditor`)
+
+Validates serialized Stellar transaction envelopes (standard and fee-bump) with configurable size limits, strict Base64/XDR decoding, optional-field-safe inspection, unsupported envelope type detection, and canonical SHA-256 round-trip integrity checks without submitting to any network.
+
+Run tests:
+
+```bash
+npx jest --runInBand --no-coverage tests/envelope-roundtrip-integrity-auditor.test.ts
+```
