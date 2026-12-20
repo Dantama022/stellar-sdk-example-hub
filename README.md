@@ -4500,3 +4500,13 @@ MANIFEST_FILE=./manifests/testnet.json JSON_OUTPUT=true \
 ```bash
 npm test -- --runInBand tests/soroban-deployment-verification.test.ts
 ```
+
+## Authorization & Multi-Signature Readiness Simulator (`322-authorization-multisig-readiness-simulator`)
+
+Simulates per-account Stellar transaction authorization readiness across transaction-level and operation-level source accounts, distinguishing low/medium/high thresholds, deduplicating signer weights, separating signature presence from Ed25519 verification, and returning `indeterminate` when account metadata is unavailable. Offline-safe with zero secret exposure and zero network submission.
+
+Run tests:
+
+```bash
+npx jest --runInBand --no-coverage tests/authorization-multisig-readiness-simulator.test.ts
+```

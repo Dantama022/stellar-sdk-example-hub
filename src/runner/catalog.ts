@@ -40245,4 +40245,13 @@ export const examples: Record<string, Example> = {
       { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
     ],
   },
+  '322-authorization-multisig-readiness-simulator': {
+    name: '322-authorization-multisig-readiness-simulator',
+    description:
+      'Simulate Stellar per-account multi-signature authorization readiness across low/medium/high thresholds and operation source accounts',
+    run: loadExample('../examples/322-authorization-multisig-readiness-simulator'),
+    params: [
+      { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
+    ],
+  },
 };
