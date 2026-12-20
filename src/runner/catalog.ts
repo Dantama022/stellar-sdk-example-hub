@@ -40245,4 +40245,13 @@ export const examples: Record<string, Example> = {
       { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
     ],
   },
+  '324-batch-transaction-atomic-planner': {
+    name: '324-batch-transaction-atomic-planner',
+    description:
+      'Plan, validate, and construct unsigned Stellar operation batches with compatibility checks and atomicity boundary analysis',
+    run: loadExample('../examples/324-batch-transaction-atomic-planner'),
+    params: [
+      { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
+    ],
+  },
 };

@@ -4500,3 +4500,13 @@ MANIFEST_FILE=./manifests/testnet.json JSON_OUTPUT=true \
 ```bash
 npm test -- --runInBand tests/soroban-deployment-verification.test.ts
 ```
+
+## Batch Transaction Construction & Atomic Execution Planner (`324-batch-transaction-atomic-planner`)
+
+Evaluates intended Stellar operation batches for parameter validity, trustline/merge ordering dependencies, protocol constraints (100 ops max per classic transaction, Soroban single-op isolation), and atomicity boundaries before constructing unsigned envelopes.
+
+Run tests:
+
+```bash
+npx jest --runInBand --no-coverage tests/batch-transaction-atomic-planner.test.ts
+```
