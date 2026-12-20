@@ -40245,4 +40245,13 @@ export const examples: Record<string, Example> = {
       { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
     ],
   },
+  '321-fee-bump-nested-envelope-auditor': {
+    name: '321-fee-bump-nested-envelope-auditor',
+    description:
+      'Construct, inspect, validate, and XDR round-trip audit Stellar fee-bump transactions with independent inner and outer authorization checks',
+    run: loadExample('../examples/321-fee-bump-nested-envelope-auditor'),
+    params: [
+      { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
+    ],
+  },
 };

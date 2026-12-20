@@ -4500,3 +4500,22 @@ MANIFEST_FILE=./manifests/testnet.json JSON_OUTPUT=true \
 ```bash
 npm test -- --runInBand tests/soroban-deployment-verification.test.ts
 ```
+
+## Fee-Bump Construction & Nested Envelope Integrity Auditor (`321-fee-bump-nested-envelope-auditor`)
+
+Offline-safe fee-bump transaction construction, nested envelope inspection, fee/reserve validation, independent inner vs outer signature verification, and XDR round-trip integrity auditing. Never automatically signs or submits transactions.
+
+- **Inner authorization** covers the inner transaction hash (operations, source account, sequence, memo, preconditions).
+- **Outer authorization** covers the outer fee-bump hash (`feeSource`, outer max fee, and inner transaction). Valid inner signatures never prove outer fee-bump authorization.
+
+Run the offline demonstration:
+
+```bash
+JSON_OUTPUT=true npx ts-node --transpile-only -e "import('./src/examples/321-fee-bump-nested-envelope-auditor').then(m => m.run({ json: true }))"
+```
+
+Run tests:
+
+```bash
+npx jest --runInBand --no-coverage tests/fee-bump-nested-envelope-auditor.test.ts
+```
