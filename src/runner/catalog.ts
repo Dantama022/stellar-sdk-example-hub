@@ -40245,4 +40245,11 @@ export const examples: Record<string, Example> = {
       { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
     ],
   },
+  '330-authorization-policy-drift-detector': {
+    name: '330-authorization-policy-drift-detector',
+    description:
+      'Detect unexpected Stellar account signer, threshold, and flag drift against versioned approved baselines (ISSUE-458)',
+    run: loadExample('../examples/330-authorization-policy-drift-detector'),
+    params: [{ type: 'confirm', name: 'json', message: 'Output JSON?', default: false }],
+  },
 };

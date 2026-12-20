@@ -4500,3 +4500,10 @@ MANIFEST_FILE=./manifests/testnet.json JSON_OUTPUT=true \
 ```bash
 npm test -- --runInBand tests/soroban-deployment-verification.test.ts
 ```
+
+### 330 — Authorization Policy Drift Detector (`ISSUE-458`)
+
+- **Example:** `src/examples/330-authorization-policy-drift-detector.ts`
+- **Tests:** `tests/authorization-policy-drift-detector.test.ts`
+- **Capabilities:** Versioned approved baseline storage (`BaselineVersionStore`), read-only Horizon retrieval with order-independent signer normalization, configurable drift classification (`NO_DRIFT` to `CRITICAL_RISK` and `INDETERMINATE`), current threshold feasibility checks, and an explicit-approval baseline update workflow that preserves previous versions.
+- **Limitations:** Read-only auditing utility; never auto-replaces baselines on drift, never modifies on-chain configuration, and treats incomplete Horizon data as `INDETERMINATE` rather than assuming signer removal.
