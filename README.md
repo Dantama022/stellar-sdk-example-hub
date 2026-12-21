@@ -402,6 +402,11 @@ Each snapshot file is a JSON array of entry objects, or an object with an option
 
 The analysis is completely offline. It matches entries across snapshots using stable `ledgerKey` identifiers and reports first-observed, persisting, modified, removed, and reappearing entries together with TTL increases, decreases, and unchanged TTLs. Raw `valueXdr` is preserved for all value changes. Partially decoded entries do not terminate the analysis. Results are deterministic for identical input snapshots.
 
+## Account security examples
+
+[459–462 · Account posture, recovery, incident response and evidence](examples/account-security.md)
+runs offline with synthetic account and history fixtures.
+
 ## Offline WASM and State Analysis
 
 Inspect a contract WASM binary's section sizes, percentages, and resource aggregates; optionally compare section growth:
