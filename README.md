@@ -1354,6 +1354,9 @@ Designed to help developers build, sign, submit, inspect, and troubleshoot opera
 
 ## Examples Roadmap & Catalog
 
+[451–454 · Offline transaction tools](examples/transactions/transaction-tools.md)
+covers pre-signing policy, atomic batches, submission recovery and signer readiness.
+
 The repository currently includes the following runnable examples:
 
 1. **`01-create-account`**: Keypair generation and Testnet funding through Friendbot.

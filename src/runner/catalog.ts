@@ -40245,4 +40245,9 @@ export const examples: Record<string, Example> = {
       { type: 'confirm', name: 'json', message: 'Output JSON?', default: false },
     ],
   },
+  '451-transaction-tools': {
+    name: '451-transaction-tools',
+    description: 'Offline transaction policies, batching, recovery and signer readiness',
+    run: loadExample('../examples/451-transaction-tools'),
+  },
 };
