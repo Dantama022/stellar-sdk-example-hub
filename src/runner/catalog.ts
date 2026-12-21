@@ -42,6 +42,11 @@ export const examples: Record<string, Example> = {
     description: 'Generate keypairs and fund a test account using Friendbot',
     run: loadExample('../examples/01-create-account'),
   },
+  '455-stellar-audits': {
+    name: '455-stellar-audits',
+    description: 'Audit fee bumps, ledger results, signer changes and authorization drift offline',
+    run: loadExample('../examples/455-stellar-audits'),
+  },
   '02-payment': {
     name: '02-payment',
     description: 'Send native XLM payment to a destination address',
