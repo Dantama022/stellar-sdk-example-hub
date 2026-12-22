@@ -442,7 +442,12 @@ export class EvidenceLifecycleManager {
     if (!anotherActiveHold) {
       const priorState = this.stateBeforeHold.get(hold.evidenceId) ?? 'ACTIVE';
       const expired = Date.parse(timestamp) >= Date.parse(record.retentionExpiresAt);
-      const nextState = expired ? 'EXPIRED' : priorState;
+      const stateAtRelease = record.archived
+        ? priorState
+        : priorState === 'ARCHIVED'
+          ? 'ACTIVE'
+          : priorState;
+      const nextState = expired ? 'EXPIRED' : stateAtRelease;
       this.update(
         record,
         nextState,

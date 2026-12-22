@@ -77,4 +77,35 @@ describe('EvidenceLifecycleManager', () => {
         .some((event) => event.action === 'DISPOSE_EVIDENCE' && !event.allowed)
     ).toBe(true);
   });
+
+  test('releasing a hold after restoring archived evidence keeps state aligned with hot storage', () => {
+    const manager = new EvidenceLifecycleManager([policy]);
+    manager.register({ record: makeRecord('E-3'), payload: 'held archived evidence' });
+    const archiveAt = '2025-01-05T00:00:00.000Z';
+    const holdAt = '2025-01-06T00:00:00.000Z';
+    const restoreAt = '2025-01-07T00:00:00.000Z';
+    const releaseAt = '2025-01-08T00:00:00.000Z';
+
+    expect(manager.evaluateArchivalEligibility(archiveAt)).toEqual(['E-3']);
+    expect(
+      manager.archiveEvidence('E-3', 'admin-1', 'admin', 'cold-store', archiveAt).ok
+    ).toBe(true);
+    expect(
+      manager.placeLegalHold(
+        'E-3',
+        'H-3',
+        'Regulatory request',
+        'counsel-1',
+        'compliance_officer',
+        holdAt
+      ).ok
+    ).toBe(true);
+    expect(manager.restoreEvidence('E-3', 'admin-1', 'admin', restoreAt).ok).toBe(true);
+    expect(manager.releaseLegalHold('H-3', 'counsel-1', 'admin', releaseAt).ok).toBe(true);
+
+    expect(manager.get('E-3')).toMatchObject({ state: 'ACTIVE', archived: false });
+    expect(
+      manager.retrieveEvidence('E-3', 'compliance-1', 'compliance_officer', releaseAt)
+    ).toMatchObject({ ok: true, payload: 'held archived evidence' });
+  });
 });
