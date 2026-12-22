@@ -461,6 +461,9 @@ npm install
 
 ## Running Examples
 
+[Stellar audits 455–458](examples/transactions/stellar-audits.md) demonstrates fee bumps,
+operation results, proposed signer changes and policy drift in one offline walkthrough.
+
 The repository includes a central runner for selecting and executing examples.
 
 ### Interactive Mode
