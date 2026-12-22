@@ -1,7 +1,5 @@
 # Compliance Evidence Disclosure Engine
 
-Lightweight implementation demonstrating evidence redaction and secure disclosure for Stellar transaction workflows.
-
 ## Features
 
 - Configurable redaction rules for sensitive fields
@@ -23,6 +21,4 @@ engine.defineRedactionRule({
 });
 ```
 
-## Note
 
-This is a lightweight stub implementation. Full features would include nested object handling, deterministic fingerprinting, and comprehensive audit trails.
