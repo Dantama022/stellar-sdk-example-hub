@@ -24,7 +24,11 @@ export function evaluateControl(
   control: ControlDefinition,
   observation: ControlObservation,
 ): ControlEvaluationResult {
-  if (!observation.evaluatedAt || observation.observedBehavior === undefined) {
+  if (
+    control.controlId !== observation.controlId ||
+    !observation.evaluatedAt ||
+    observation.observedBehavior === undefined
+  ) {
     return 'not_evaluated';
   }
   return observation.observedBehavior === control.expectedBehavior ? 'passed' : 'failed';

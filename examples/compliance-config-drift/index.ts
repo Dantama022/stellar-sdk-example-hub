@@ -19,11 +19,11 @@ export interface ConfigSnapshot {
 }
 
 export function detectDrift(baseline: ConfigBaseline, snapshot: ConfigSnapshot): DriftSeverity {
-  if (baseline.configId !== snapshot.configId) {
+  if (baseline.configId !== snapshot.configId || !baseline.approved) {
     return 'unverified';
   }
   if (baseline.baselineHash === snapshot.observedHash) {
     return 'none';
   }
-  return baseline.approved ? 'low' : 'high';
+  return 'high';
 }

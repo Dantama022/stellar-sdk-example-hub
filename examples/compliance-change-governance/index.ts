@@ -13,6 +13,7 @@ export interface ChangeRequest {
 }
 
 export interface ApprovalRecord {
+  changeId: string;
   approverId: string;
   role: string;
 }
@@ -21,7 +22,12 @@ export function canExecuteChange(
   request: ChangeRequest,
   approvals: ApprovalRecord[],
 ): boolean {
-  const validApprovals = approvals.filter((a) => a.approverId !== request.requesterId);
+  if (request.requiredApprovalRoles.length === 0) {
+    return false;
+  }
+  const validApprovals = approvals.filter(
+    (a) => a.changeId === request.changeId && a.approverId !== request.requesterId,
+  );
   const approvedRoles = new Set(validApprovals.map((a) => a.role));
   return request.requiredApprovalRoles.every((role) => approvedRoles.has(role));
 }
