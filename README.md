@@ -4411,6 +4411,10 @@ Four standalone, read-only TypeScript examples (each with its own `package.json`
 - [Return value decoder and type validator](examples/soroban/return-value-decoding/README.md): decode `ScVal` return values with exact big integers and check them against the expected type.
 - [Invocation error classification](examples/soroban/invocation-error-analysis/README.md): identify the failing stage, classify the error and get safe recovery guidance (never auto-retries).
 - [WASM provenance verification](examples/soroban/wasm-provenance-verification/README.md): hash a built contract, compare with a trusted checksum and the deployed executable.
+- [Transaction workflow recovery](examples/transaction-workflow-recovery/README.md): checkpoint, detect interrupted stages, reconcile with the network, and decide safe recovery steps (ISSUE-471).
+- [Transaction workflow observability](examples/transaction-workflow-observability/README.md): lifecycle events, stage metrics, error classes, Prometheus/JSON/dashboard exports (ISSUE-472).
+- [Transaction workflow SLA monitor](examples/transaction-workflow-sla-monitor/README.md): versioned stage SLAs, breach detection, notifications and compliance analytics (ISSUE-473).
+- [Transaction audit log integrity](examples/transaction-audit-integrity/README.md): append-only hash-chained audit log, tamper detection and external checkpoints (ISSUE-474).
 
 ## SEP-10 Challenge Transaction Security Validator (`266-sep10-challenge-validator`)
 
