@@ -35,7 +35,7 @@ describe('Compliance Policy & Evidence Engines (ISSUE-508 to ISSUE-511)', () => 
     expect(report.chainComplete).toBe(false);
   });
 
-  test('ISSUE-511: Evidence lifecycle enforces legal holds and state transitions', () => {
+  test('ISSUE-497: Evidence lifecycle enforces legal holds and state transitions', () => {
     const report = runComplianceEvidenceLifecycleDemo();
 
     expect(report.totalRecords).toBe(2);
@@ -43,7 +43,7 @@ describe('Compliance Policy & Evidence Engines (ISSUE-508 to ISSUE-511)', () => 
     expect(report.underLegalHoldCount).toBe(1);
     expect(report.disposedCount).toBe(0);
     const blockedDisposal = report.auditEvents.find(
-      (e) => e.evidenceId === 'EVD-LC-002' && e.action === 'TRANSITION_DISPOSED'
+      (e) => e.evidenceId === 'EVD-LC-002' && e.action === 'DISPOSE_EVIDENCE'
     );
     expect(blockedDisposal?.allowed).toBe(false);
   });
