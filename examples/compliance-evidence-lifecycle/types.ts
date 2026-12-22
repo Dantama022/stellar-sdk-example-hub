@@ -13,6 +13,10 @@ export type LifecycleState =
   | 'EXPIRED'
   | 'REVIEW_REQUIRED';
 
+export type EvidenceClassification = 'public' | 'internal' | 'confidential' | 'restricted';
+
+export type EvidenceActorRole = 'viewer' | 'auditor' | 'compliance_officer' | 'admin';
+
 export interface RetentionPolicy {
   readonly policyId: string;
   readonly version: string;
@@ -20,6 +24,7 @@ export interface RetentionPolicy {
   readonly retentionDays: number;
   readonly archiveAfterDays: number;
   readonly priority: number;
+  readonly classification?: EvidenceClassification;
 }
 
 export interface LifecycleTransition {
@@ -43,6 +48,7 @@ export interface LegalHoldRecord {
 export interface EvidenceLifecycleRecord {
   readonly evidenceId: string;
   readonly category: string;
+  readonly classification?: EvidenceClassification;
   readonly createdAt: string;
   readonly retentionPolicyId: string;
   readonly retentionPolicyVersion: string;
@@ -51,6 +57,7 @@ export interface EvidenceLifecycleRecord {
   readonly state: LifecycleState;
   readonly archived: boolean;
   readonly archiveDestination?: string;
+  readonly integrityHash?: string;
   readonly legalHoldActive: boolean;
   readonly unresolvedInvestigation: boolean;
   readonly transitionHistory: readonly LifecycleTransition[];
@@ -64,6 +71,12 @@ export interface LifecycleAuditEvent {
   readonly allowed: boolean;
   readonly reason: string;
   readonly timestamp: string;
+}
+
+export interface EvidenceOperationResult {
+  readonly ok: boolean;
+  readonly message: string;
+  readonly payload?: string;
 }
 
 export interface LifecycleComplianceReport {
