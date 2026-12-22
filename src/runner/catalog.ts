@@ -57,6 +57,11 @@ export const examples: Record<string, Example> = {
     description: 'Establish a trustline for a custom asset (USD)',
     run: loadExample('../examples/03-create-trustline'),
   },
+  '450-envelope-workflows': {
+    name: '450-envelope-workflows',
+    description: 'Offline envelope integrity, workflow replay, migrations and conflict reporting',
+    run: loadExample('../examples/450-envelope-workflows'),
+  },
   '04-multisig': {
     name: '04-multisig',
     description: 'Configure multi-signature and modify account thresholds',

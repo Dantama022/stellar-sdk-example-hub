@@ -1208,6 +1208,11 @@ Run the transaction time bounds example:
 npm run run-example 143-transaction-time-bounds
 ```
 
+## Envelope integrity and workflow replay
+
+Run [the offline walkthrough](examples/envelope-workflows.md) with
+`npm run run-example -- 450-envelope-workflows` for issues #668 and #709–#711.
+
 ## Automated Example Validation
 
 The repository includes an automated validation framework that discovers runnable examples and validates them in isolated subprocesses.
