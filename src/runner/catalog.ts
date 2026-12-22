@@ -92,6 +92,11 @@ export const examples: Record<string, Example> = {
     description: 'Subscribe to and decode Soroban contract event streams',
     run: loadExample('../examples/10-soroban-events'),
   },
+  '459-account-security': {
+    name: '459-account-security',
+    description: 'Read-only posture, recovery, incident response and account timeline examples',
+    run: loadExample('../examples/459-account-security'),
+  },
   '11-sponsored-reserves': {
     name: '11-sponsored-reserves',
     description: 'Create sponsored resources and inspect sponsorship state',
