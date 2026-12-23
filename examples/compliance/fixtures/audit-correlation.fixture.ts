@@ -1,0 +1,52 @@
+import { AuditDataset } from '../audit-correlation';
+
+export const sampleAuditDataset: AuditDataset = {
+  decisions: [
+    {
+      decisionId: 'dec-1',
+      outcome: 'approved',
+      state: 'closed',
+      timestamp: '2026-01-10T10:00:00Z',
+      transaction: { network: 'testnet', transactionHash: 'HASH_A' },
+      accounts: [{ publicKey: 'GABC' }],
+      assets: [{ code: 'USDC', issuer: 'GISSUER', network: 'testnet' }],
+      evidence: [{ evidenceId: 'ev-1' }],
+      policy: { policyId: 'kyc', policyVersion: '1.0.0' },
+      reviewers: [{ reviewerId: 'rev-1' }],
+      approvals: [{ approvalId: 'ap-1', reviewerId: 'rev-1', decision: 'approved', timestamp: '2026-01-10T10:00:00Z' }],
+      appealId: 'appeal-1',
+    },
+    {
+      decisionId: 'dec-2',
+      outcome: 'rejected',
+      state: 'closed',
+      timestamp: '2026-01-11T10:00:00Z',
+      transaction: { network: 'testnet', transactionHash: 'HASH_A' },
+      accounts: [{ publicKey: 'GABC' }],
+      assets: [{ code: 'USDC', issuer: 'GISSUER', network: 'testnet' }],
+      evidence: [{ evidenceId: 'ev-1' }],
+      policy: { policyId: 'kyc', policyVersion: '1.0.0' },
+      reviewers: [{ reviewerId: 'rev-1' }],
+      approvals: [{ approvalId: 'ap-2', reviewerId: 'rev-1', decision: 'rejected', timestamp: '2026-01-11T10:00:00Z' }],
+      appealId: 'appeal-1',
+    },
+    {
+      decisionId: 'dec-3',
+      outcome: 'approved',
+      state: 'closed',
+      timestamp: '2026-02-01T10:00:00Z',
+      transaction: { network: 'testnet', transactionHash: 'HASH_B' },
+      accounts: [{ publicKey: 'GOTHER' }],
+      assets: [{ code: 'XLM', network: 'testnet' }],
+      evidence: [{ evidenceId: 'ev-2' }],
+      policy: { policyId: 'aml', policyVersion: '2.0.0' },
+      reviewers: [{ reviewerId: 'rev-2' }],
+      approvals: [{ approvalId: 'ap-3', reviewerId: 'rev-2', decision: 'approved', timestamp: '2026-02-01T10:00:00Z' }],
+    },
+  ],
+  events: [
+    { eventId: 'evt-1', decisionId: 'dec-1', eventType: 'created', timestamp: '2026-01-10T09:00:00Z', actorId: 'rev-1' },
+    { eventId: 'evt-2', decisionId: 'dec-2', eventType: 'created', timestamp: '2026-01-11T09:00:00Z', actorId: 'rev-1' },
+    { eventId: 'evt-3', decisionId: 'dec-3', eventType: 'created', timestamp: '2026-02-01T09:00:00Z', actorId: 'rev-2' },
+  ],
+};
