@@ -1,0 +1,333 @@
+{
+  "batchId": "batch-2026-12-22-001",
+  "records": [
+    {
+      "eventId": "evt-001",
+      "serviceId": "compliance-audit-ingest",
+      "category": "audit_event_ingestion",
+      "metricName": "audit.events_ingested",
+      "value": 1200,
+      "unit": "count",
+      "timestamp": "2026-12-22T12:00:00.000Z",
+      "source": {
+        "sourceSystem": "stellar-compliance-app",
+        "collectorId": "collector-audit-01",
+        "environment": "staging",
+        "ingestionChannel": "grpc"
+      }
+    },
+    {
+      "eventId": "evt-002",
+      "serviceId": "audit-ingest",
+      "category": "audit_event_ingestion",
+      "metricName": "audit.events_ingested",
+      "value": 1250,
+      "unit": "count",
+      "timestamp": "2026-12-22T13:01:00+01:00",
+      "source": {
+        "sourceSystem": "stellar-compliance-app",
+        "collectorId": "collector-audit-01",
+        "environment": "staging",
+        "ingestionChannel": "grpc"
+      }
+    },
+    {
+      "eventId": "evt-003",
+      "serviceId": "compliance-audit-ingest",
+      "category": "audit_event_ingestion",
+      "metricName": "audit.events_ingested",
+      "value": 1180,
+      "unit": "count",
+      "timestamp": "2026-12-22T12:04:00.000Z",
+      "source": {
+        "sourceSystem": "stellar-compliance-app",
+        "collectorId": "collector-audit-01",
+        "environment": "staging",
+        "ingestionChannel": "grpc"
+      }
+    },
+    {
+      "eventId": "evt-004",
+      "serviceId": "compliance-audit-ingest",
+      "category": "audit_event_ingestion",
+      "metricName": "audit.events_failed",
+      "value": 1500,
+      "unit": "count",
+      "timestamp": "2026-12-22T12:00:00.000Z",
+      "source": {
+        "sourceSystem": "stellar-compliance-app",
+        "collectorId": "collector-audit-01",
+        "environment": "staging",
+        "ingestionChannel": "grpc"
+      }
+    },
+    {
+      "eventId": "evt-005",
+      "serviceId": "tx_processor",
+      "category": "transaction_processing",
+      "metricName": "tx.processed_count",
+      "value": 420,
+      "unit": "events",
+      "timestamp": "2026-12-22T12:00:00.000Z",
+      "source": {
+        "sourceSystem": "stellar-compliance-app",
+        "collectorId": "collector-tx-01",
+        "environment": "staging",
+        "ingestionChannel": "http"
+      }
+    },
+    {
+      "eventId": "evt-006",
+      "serviceId": "compliance-evidence-store",
+      "category": "evidence_storage",
+      "metricName": "evidence.storage_bytes",
+      "value": 2.5,
+      "unit": "MB",
+      "timestamp": "2026-12-22T12:00:00.000Z",
+      "source": {
+        "sourceSystem": "stellar-compliance-app",
+        "collectorId": "collector-store-01",
+        "environment": "staging",
+        "ingestionChannel": "http"
+      }
+    },
+    {
+      "eventId": "evt-007",
+      "serviceId": "compliance-evidence-api",
+      "category": "evidence_retrieval",
+      "metricName": "evidence.retrieval_success_rate",
+      "value": 0.995,
+      "unit": "ratio",
+      "timestamp": "2026-12-22T12:00:00.000Z",
+      "source": {
+        "sourceSystem": "stellar-compliance-app",
+        "collectorId": "collector-api-01",
+        "environment": "staging",
+        "ingestionChannel": "http"
+      }
+    },
+    {
+      "eventId": "evt-008",
+      "serviceId": "compliance-evidence-api",
+      "category": "service_availability",
+      "metricName": "service.availability",
+      "value": 99.9,
+      "unit": "%",
+      "timestamp": "2026-12-22T12:00:00.000Z",
+      "source": {
+        "sourceSystem": "stellar-compliance-app",
+        "collectorId": "collector-api-01",
+        "environment": "staging",
+        "ingestionChannel": "http"
+      }
+    },
+    {
+      "eventId": "evt-009",
+      "serviceId": "compliance-evidence-api",
+      "category": "request_latency",
+      "metricName": "request.latency_p50_ms",
+      "value": 180,
+      "unit": "ms",
+      "timestamp": "2026-12-22T12:02:00.000Z",
+      "source": {
+        "sourceSystem": "stellar-compliance-app",
+        "collectorId": "collector-api-01",
+        "environment": "staging",
+        "ingestionChannel": "http"
+      }
+    },
+    {
+      "eventId": "evt-010",
+      "serviceId": "compliance-evidence-api",
+      "category": "request_latency",
+      "metricName": "request.latency_p50_ms",
+      "value": 0.15,
+      "unit": "s",
+      "timestamp": "2026-12-22T12:01:00.000Z",
+      "source": {
+        "sourceSystem": "stellar-compliance-app",
+        "collectorId": "collector-api-01",
+        "environment": "staging",
+        "ingestionChannel": "http"
+      }
+    },
+    {
+      "eventId": "evt-011",
+      "serviceId": "compliance-evidence-api",
+      "category": "request_latency",
+      "metricName": "request.latency_p99_ms",
+      "value": 120,
+      "unit": "ms",
+      "timestamp": "2026-12-22T12:02:00.000Z",
+      "source": {
+        "sourceSystem": "stellar-compliance-app",
+        "collectorId": "collector-api-01",
+        "environment": "staging",
+        "ingestionChannel": "http"
+      }
+    },
+    {
+      "eventId": "evt-012",
+      "serviceId": "compliance-queue-worker",
+      "category": "queue_processing",
+      "metricName": "queue.depth",
+      "value": 0,
+      "unit": "count",
+      "timestamp": "2026-12-22T12:00:00.000Z",
+      "source": {
+        "sourceSystem": "stellar-compliance-app",
+        "collectorId": "collector-queue-01",
+        "environment": "staging",
+        "ingestionChannel": "http"
+      }
+    },
+    {
+      "eventId": "evt-013",
+      "serviceId": "compliance-queue-worker",
+      "category": "queue_processing",
+      "metricName": "queue.oldest_item_age_ms",
+      "value": 4500,
+      "unit": "ms",
+      "timestamp": "2026-12-22T12:00:00.000Z",
+      "source": {
+        "sourceSystem": "stellar-compliance-app",
+        "collectorId": "collector-queue-01",
+        "environment": "staging",
+        "ingestionChannel": "http"
+      }
+    },
+    {
+      "eventId": "evt-014",
+      "serviceId": "compliance-horizon-adapter",
+      "category": "dependency_health",
+      "metricName": "dependency.health",
+      "value": 1,
+      "unit": "status",
+      "timestamp": "2026-12-22T12:00:00.000Z",
+      "source": {
+        "sourceSystem": "stellar-compliance-app",
+        "collectorId": "collector-dep-01",
+        "environment": "staging",
+        "ingestionChannel": "http"
+      }
+    },
+    {
+      "eventId": "evt-001",
+      "serviceId": "compliance-audit-ingest",
+      "category": "audit_event_ingestion",
+      "metricName": "audit.events_ingested",
+      "value": 1200,
+      "unit": "count",
+      "timestamp": "2026-12-22T12:00:00.000Z",
+      "source": {
+        "sourceSystem": "stellar-compliance-app",
+        "collectorId": "collector-audit-01",
+        "environment": "staging",
+        "ingestionChannel": "grpc"
+      }
+    },
+    {
+      "eventId": "evt-008",
+      "serviceId": "compliance-evidence-api",
+      "category": "service_availability",
+      "metricName": "service.availability",
+      "value": 50.0,
+      "unit": "percent",
+      "timestamp": "2026-12-22T12:00:00.000Z",
+      "source": {
+        "sourceSystem": "stellar-compliance-app",
+        "collectorId": "collector-api-01",
+        "environment": "staging",
+        "ingestionChannel": "http"
+      }
+    },
+    {
+      "eventId": "evt-017",
+      "serviceId": "compliance-evidence-api",
+      "category": "service_availability",
+      "metricName": "service.availability",
+      "value": 99.9,
+      "unit": "percent",
+      "timestamp": "2026-12-22T12:00:03.000Z",
+      "source": {
+        "sourceSystem": "stellar-compliance-app",
+        "collectorId": "collector-api-01",
+        "environment": "staging",
+        "ingestionChannel": "http"
+      }
+    },
+    {
+      "eventId": "evt-018",
+      "serviceId": "compliance-evidence-api",
+      "category": "request_latency",
+      "metricName": "request.latency_p50_ms",
+      "value": "fast",
+      "unit": "ms",
+      "timestamp": "2026-12-22T12:03:00.000Z",
+      "source": {
+        "sourceSystem": "stellar-compliance-app",
+        "collectorId": "collector-api-01",
+        "environment": "staging",
+        "ingestionChannel": "http"
+      }
+    },
+    {
+      "eventId": "evt-019",
+      "serviceId": "compliance-evidence-api",
+      "category": "request_latency",
+      "metricName": "request.latency_p50_ms",
+      "value": 250,
+      "unit": "bytes",
+      "timestamp": "2026-12-22T12:03:00.000Z",
+      "source": {
+        "sourceSystem": "stellar-compliance-app",
+        "collectorId": "collector-api-01",
+        "environment": "staging",
+        "ingestionChannel": "http"
+      }
+    },
+    {
+      "eventId": "evt-020",
+      "serviceId": "compliance-tx-processor",
+      "category": "transaction_processing",
+      "metricName": "tx.processed_count",
+      "value": 430,
+      "unit": "count",
+      "timestamp": "2026-12-22T12:01:00.000Z",
+      "source": {
+        "sourceSystem": "stellar-compliance-app",
+        "collectorId": "collector-tx-01"
+      }
+    },
+    {
+      "eventId": "evt-021",
+      "serviceId": "compliance-evidence-api",
+      "category": "request_latency",
+      "metricName": "request.latency_p99_ms",
+      "value": 15000,
+      "unit": "ms",
+      "timestamp": "2026-12-22T12:03:00.000Z",
+      "source": {
+        "sourceSystem": "stellar-compliance-app",
+        "collectorId": "collector-api-01",
+        "environment": "staging",
+        "ingestionChannel": "http"
+      }
+    },
+    {
+      "eventId": "evt-022",
+      "serviceId": "compliance-tx-processor",
+      "category": "transaction_processing",
+      "metricName": "tx.processed_count",
+      "value": 400,
+      "unit": "count",
+      "timestamp": "not-a-timestamp",
+      "source": {
+        "sourceSystem": "stellar-compliance-app",
+        "collectorId": "collector-tx-01",
+        "environment": "staging",
+        "ingestionChannel": "http"
+      }
+    }
+  ]
+}
