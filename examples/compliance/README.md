@@ -1,22 +1,29 @@
-# Compliance Evidence Retention & QA Remediation Monitor (ISSUE-520, ISSUE-521, ISSUE-528)
+# Compliance Evidence Retention, QA Remediation & Disaster Recovery (ISSUE-520, ISSUE-521, ISSUE-528, ISSUE-546–549)
 
-Application-level compliance workflows for evidence retention, conflict resolution, migration planning, and QA Remediation Root Cause Analysis and Corrective Action Effectiveness Monitoring.
+Application-level compliance workflows for evidence retention, conflict resolution, migration planning, QA remediation root cause analysis, and offline backup, disaster recovery readiness, recovery drills, and post-drill regression analysis.
 
 ## Run
 
 ```bash
+# ISSUE-520 & ISSUE-521
 npx ts-node examples/compliance/index.ts
+
+# ISSUE-528
 npx jest tests/compliance/root-cause-analysis.test.ts --coverage=false
 npx jest tests/compliance/remediation-effectiveness.test.ts --coverage=false
-```
 
-## ISSUE-528: Stellar Transaction Compliance Evidence QA Remediation Root Cause Analysis and Corrective Action Effectiveness Monitor
+# ISSUE-546: Backup, verification, recovery planning & restoration
+npx ts-node examples/compliance/backup-recovery.ts
+npx jest tests/compliance/backup-planner.test.ts tests/compliance/backup-creator.test.ts tests/compliance/backup-integrity-verifier.test.ts tests/compliance/recovery-planner.test.ts tests/compliance/dataset-restorer.test.ts tests/compliance/recovery-validator.test.ts --coverage=false
 
-| File | Responsibility |
-| --- | --- |
-| `types.ts` | Shared models for root cause investigations, contributing factors, corrective actions, success criteria, and effectiveness evaluations |
-| `root-cause-analysis.ts` | Root cause investigation lifecycle, symptom vs contributing factor vs root cause distinction, configurable categories, validation, and failure handling |
-| `finding-correlation.ts` | Historical finding correlation across evidence categories, severities, policy versions, workflow stages, and time windows |
-| `corrective-action-planning.ts` | Corrective action planning with multiple actions per root cause, owners, expected outcomes, target dates, and approval status |
-| `remediation-effectiveness.ts` | Before-and-after QA metrics, recurrence rate calculation, observation windows, and insufficient-observation enforcement |
-| `qa-regression-monitor.ts` | Regression monitoring against historical root causes, policy/workflow changes, and threshold alert generation |
+# ISSUE-547: DR readiness, freshness, RPO/RTO & coverage
+npx ts-node examples/compliance/dr-readiness.ts
+npx jest tests/compliance/dr-freshness-evaluator.test.ts tests/compliance/dr-rpo-rto-evaluator.test.ts tests/compliance/dr-coverage-analyzer.test.ts tests/compliance/dr-redundancy-checker.test.ts tests/compliance/dr-readiness-evaluator.test.ts --coverage=false
+
+# ISSUE-548: Recovery drill orchestration, safety controls & checkpoints
+npx ts-node examples/compliance/recovery-drill.ts
+npx jest tests/compliance/drill-safety-guard.test.ts tests/compliance/drill-checkpoint-store.test.ts tests/compliance/drill-orchestrator.test.ts tests/compliance/drill-resumption.test.ts tests/compliance/drill-report.test.ts --coverage=false
+
+# ISSUE-549: Drill results analysis, remediation tracking & regressions
+npx ts-node examples/compliance/drill-analysis.ts
+npx jest tests/compliance/drill-failure-classifier.test.ts tests/compliance/drill-results-analyzer.test.ts tests/compliance/drill-remediation-tracker.test.ts tests/compliance/drill-remediation-effectiveness.test.ts tests/compliance/drill-regression-detector.test.ts --coverage=false

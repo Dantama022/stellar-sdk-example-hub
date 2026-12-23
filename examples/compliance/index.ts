@@ -1,15 +1,14 @@
 /**
- * Compliance evidence retention policy conflict detection (ISSUE-520) and
- * policy impact assessment with migration planning (ISSUE-521).
+ * Compliance evidence retention policy conflict detection (ISSUE-520),
+ * policy impact assessment with migration planning (ISSUE-521),
+ * backup/recovery (ISSUE-546), DR readiness (ISSUE-547),
+ * recovery drill orchestration (ISSUE-548), and drill analysis/remediation (ISSUE-549).
  *
  * Run: npx ts-node examples/compliance/index.ts
  */
 import { buildMigrationJsonReport } from './retention-migration-verification';
 import { approveMigration, executeMigration, verifyMigration } from './retention-migration-approval';
-import {
-  assessEvidenceImpact,
-  comparePolicies,
-} from './retention-policy-impact';
+import { assessEvidenceImpact, comparePolicies } from './retention-policy-impact';
 import { buildMigrationPlan } from './retention-policy-migration';
 import { resolveRetentionRequirements } from './retention-conflict-resolution';
 import {
@@ -19,6 +18,7 @@ import {
 import { matchPolicies } from './retention-policy-matching';
 import { EvidenceRecord, RetentionPolicy } from './types';
 
+// ISSUE-520 & ISSUE-521 exports
 export * from './types';
 export * from './retention-policy-matching';
 export * from './retention-policy-conflicts';
@@ -28,6 +28,46 @@ export * from './retention-policy-impact';
 export * from './retention-policy-migration';
 export * from './retention-migration-approval';
 export * from './retention-migration-verification';
+
+// ISSUE-546: Backup, integrity verification, recovery planning & restoration
+export * from './backup-recovery-types';
+export * from './backup-planner';
+export * from './backup-creator';
+export * from './backup-integrity-verifier';
+export * from './recovery-planner';
+export * from './dataset-restorer';
+export * from './recovery-validator';
+export * from './backup-recovery-report';
+export { runBackupRecoveryDemo } from './backup-recovery';
+
+// ISSUE-547: Disaster recovery readiness, freshness, RPO/RTO & coverage
+export * from './dr-readiness-types';
+export * from './dr-freshness-evaluator';
+export * from './dr-rpo-rto-evaluator';
+export * from './dr-coverage-analyzer';
+export * from './dr-redundancy-checker';
+export * from './dr-readiness-evaluator';
+export * from './dr-readiness-report';
+export { runDrReadinessDemo } from './dr-readiness';
+
+// ISSUE-548: Recovery drill orchestrator, safety controls & checkpoints
+export * from './drill-types';
+export * from './drill-safety-guard';
+export * from './drill-scenario-library';
+export * from './drill-checkpoint-store';
+export * from './drill-orchestrator';
+export * from './drill-report';
+export { runRecoveryDrillDemo } from './recovery-drill';
+
+// ISSUE-549: Drill results analysis, remediation tracking & regressions
+export * from './drill-analysis-types';
+export * from './drill-failure-classifier';
+export * from './drill-results-analyzer';
+export * from './drill-remediation-tracker';
+export * from './drill-remediation-effectiveness';
+export * from './drill-regression-detector';
+export * from './drill-analysis-report';
+export { runDrillAnalysisDemo } from './drill-analysis';
 
 function makePolicy(overrides: Partial<RetentionPolicy> = {}): RetentionPolicy {
   return {
@@ -135,7 +175,12 @@ export function runDemo(): void {
     proposedPolicy,
     execution.result.updatedRecords.length === records.length
       ? execution.result.updatedRecords
-      : [...execution.result.updatedRecords, ...records.filter((r) => !execution.result.updatedRecords.some((u) => u.evidenceId === r.evidenceId))],
+      : [
+          ...execution.result.updatedRecords,
+          ...records.filter(
+            (r) => !execution.result.updatedRecords.some((u) => u.evidenceId === r.evidenceId),
+          ),
+        ],
     timestamp,
   );
   const migrationReport = buildMigrationJsonReport(
